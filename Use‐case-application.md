@@ -2,7 +2,7 @@
 
 | Previous                                                | Next                                                | Up                                          |
 |---------------------------------------------------------|-----------------------------------------------------|---------------------------------------------|
-| [Partnerchain integration](partnerchain_integration.md) | [Operating instructions](operating_instructions.md) | [Node customization](node_customization.md) |
+| [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) |
 
 Here, we only give some broad hints on how we handled the integration of an app, since this is the
 part that will depend the most on your particular use case.
@@ -14,14 +14,14 @@ example. Hence we chose **Asteria**, which showcases the capabilities of the
 eUTxO model, particularly its concurrency benefits. To test our application, please copy the `game`
 directory from our repo and integrate it as indicated below.
 
-Those not familiar with the mechanics of the game can check the [game README](../../game/README.md#game-usage).
+Those not familiar with the mechanics of the game can check the [game README](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/game/README.md#game-usage).
 
 ## Technical details
 
 Asteria relies on three validators
 to check every operation of the game.  It uses redeemers to specify game operations, and uses datums
 to keep the game state. For those curious about the overall design of the application, we direct
-you to its [design document](../../game/onchain/docs/design/design.md), that excellently
+you to its [design document](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/game/onchain/docs/design/design.md), that excellently
 describes it. From now on we’ll discuss the technical aspects of implementing the game in our
 Substrate node.
 
@@ -125,13 +125,13 @@ The main purpose of these functions is to simplify the user experience, as a fri
 of the `tx-builder`. The game commands are innate to the node, as we want the game to be the main
 functionality of the chain. These additions take place at `/node/src/cli.rs` and
 `/node/src/command.rs`. These `GameCommands` have also been added to the game application, as
-detailed in the [third dev-log](../dev_logs/use_case_implementation.md#add-game-crate) (from item 3
+detailed in the [third dev-log](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/dev_logs/use_case_implementation.md#add-game-crate) (from item 3
 onwards).
 
 
 | Previous | Next | Up |
 |---------------------------------------------------------|-----------------------------------------------------|---------------------------------------------|
-| [Partnerchain integration](partnerchain_integration.md) | [Operating instructions](operating_instructions.md) | [Node customization](node_customization.md) |
+| [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
