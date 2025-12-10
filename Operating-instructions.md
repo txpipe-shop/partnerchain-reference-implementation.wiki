@@ -2,7 +2,7 @@
 
 | Previous                                        | Next                        | Up                         |
 |-------------------------------------------------|-----------------------------|----------------------------|
-| [Use-case application](use_case_application.md) | [Game usage](game_usage.md) | [Tutorial root](README.md) |
+| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 ## Partnerchain set up and usage
 
@@ -18,7 +18,7 @@ The UTxOs that will be created on the cardano side are the following;
 #### Build the node
 
 You can build the `griffin-partner-chains-node` with the following command (recall the convenience
-of using our [`rust-toolchain.toml`](../../rust-toolchain.toml) at the repo root):
+of using our [`rust-toolchain.toml`](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/rust-toolchain.toml) at the repo root):
 
 ```bash
 cargo build --release -p griffin-partner-chains-node
@@ -459,7 +459,7 @@ Are you sure to remove "./chains/local_testnet/paritydb"? [y/N]: y
 
 | Previous                                        | Next                        | Up                         |
 |-------------------------------------------------|-----------------------------|----------------------------|
-| [Use-case application](use_case_application.md) | [Game usage](game_usage.md) | [Tutorial root](README.md) |
+| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
