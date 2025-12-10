@@ -21,32 +21,32 @@ We hope that the guide presented here helps you to set your particular use-case.
 
 ## Index
 
-- [Node customization](node_customization.md) contains the following sections:
+- [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) contains the following sections:
 
-  - [Installing the ledger](node_customization.md#installing-the-ledger) explains the process of adding the Griffin
+  - [Installing the ledger](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#installing-the-ledger) explains the process of adding the Griffin
     ledger. This requires extensive editing of the runtime, which is detailed in [Runtime
-    sources](node_customization.md#modifications-at-the-runtime-sources). The node client requires fewer modifications, which are detailed in
-    [Node Sources](node_customization.md#modifications-at-the-node-sources).
+    sources](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#modifications-at-the-runtime-sources). The node client requires fewer modifications, which are detailed in
+    [Node Sources](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#modifications-at-the-node-client-sources).
 
-  - [Partnerchain integration](partnerchain_integration.md) explains how to integrate the PC SDK
+  - [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) explains how to integrate the PC SDK
     into our node; in particular, that it can be used without relying on FRAME pallets.
 
-  - [Use-case application](use_case_application.md) gives broad hints on how to integrate your
+  - [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) gives broad hints on how to integrate your
     application to a modified node.
 
-- [Operating instructions](operating_instructions.md) indicates how to setup the node to work
+- [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) indicates how to setup the node to work
   as a partner chain, and details how to
 
-  - [run an example on devnet](operating_instructions.md#example-with-devnet), and
+  - [run an example on devnet](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions#example-with-devnet), and
 
-  - use our adaptation of the [Asteria game](game_usage.md).
+  - use our adaptation of the [Asteria game](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage).
 
-- [Troubleshooting](troubleshooting.md) addresses some common pitfalls while editing and building
+- [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) addresses some common pitfalls while editing and building
   Substrate nodes.
 
 | Next                                        | Up                             |
 |---------------------------------------------|--------------------------------|
-| [Node customization](node_customization.md) | [Root README](../../README.md) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Tutorial Root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
