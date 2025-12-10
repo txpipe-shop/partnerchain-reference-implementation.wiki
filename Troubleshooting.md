@@ -2,7 +2,7 @@
 
 | Previous                                            | Up                         | Back to                        |
 |-----------------------------------------------------|----------------------------|--------------------------------|
-| [Operating instructions](operating_instructions.md) | [Tutorial root](README.md) | [Root README](../../README.md) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 These are some common errors that can happen when developing on Substrate:
 
@@ -36,7 +36,7 @@ delete `Cargo.lock`, and release-build again. That should do it.
 
 | Previous                                            | Up                         | Back to                        |
 |-----------------------------------------------------|----------------------------|--------------------------------|
-| [Operating instructions](operating_instructions.md) | [Tutorial root](README.md) | [Root README](../../README.md) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
