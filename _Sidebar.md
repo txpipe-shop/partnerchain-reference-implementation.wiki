@@ -9,6 +9,6 @@
 
 - [Operating Instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions)
     - [Example with Devnet](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions#example-with-devnet)
-    - [Asteria Game](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage)
+    - [Game Usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage)
 
 - [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting)
