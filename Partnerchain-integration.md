@@ -2,7 +2,7 @@
 
 | Previous                                    | Next                                            | Up                         |
 |---------------------------------------------|-------------------------------------------------|----------------------------|
-| [Node customization](node_customization.md) | [Use-case application](use_case_application.md) | [Tutorial root](README.md) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 ## Dependencies
 
@@ -1135,7 +1135,7 @@ diff --git a/node/src/command.rs b/node/src/command.rs
 
 | Previous                                    | Next                                            | Up                         |
 |---------------------------------------------|-------------------------------------------------|----------------------------|
-| [Node customization](node_customization.md) | [Use-case application](use_case_application.md) | [Tutorial root](README.md) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
