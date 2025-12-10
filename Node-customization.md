@@ -1,13 +1,13 @@
 # Node customization
 | Previous                   | Next                                                    | Up                         |
 |----------------------------|---------------------------------------------------------|----------------------------|
-| [Tutorial root](README.md) | [Partnerchain integration](partnerchain_integration.md) | [Tutorial root](README.md) |
+| [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 The customization of the Substrate node involves three parts:
 - [Installing the ledger](#installing-the-ledger) explains the process of adding the Griffin
   ledger. This requires extensive editing of the runtime, which is detailed in [Runtime
   sources](#modifications-at-the-runtime-sources). The node client requires fewer modifications, which are detailed in
-  [Node Sources](#modifications-at-the-node-sources).
+  [Node Sources](#modifications-at-the-node-client-sources).
 
 - [Partnerchain integration](partnerchain_integration.md) brings code from the IOG's PC SDK to the
   repo and tweaks it to our needs.
