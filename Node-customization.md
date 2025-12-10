@@ -332,6 +332,19 @@ Similar edits have to be carried out throughout the sources, which we will omit 
 Add a new [genesis](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/runtime/src/genesis.rs) file that includes the information for the initial set of UTxOs and a `get_genesis_config` function to build the genesis in the runtime.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/genesis.rs#L57-L67
+```rust
+pub fn get_genesis_config(genesis_json: String) -> GenesisConfig {
+    let mut json_data: &str = GENESIS_DEFAULT_JSON;
+    if !genesis_json.is_empty() {
+        json_data = &genesis_json;
+    };
+
+    match serde_json::from_str(json_data) {
+        Err(e) => panic!("Error: {e}\nJSON data: {json_data}"),
+        Ok(v) => v,
+    }
+}
+```
 
 #### Runtime library
 
@@ -343,23 +356,78 @@ Edit the [runtime library](https://github.com/txpipe-shop/partnerchain-reference
 - Import `GenesisConfig` from Griffin's config builder.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L14-L18
+```rust
+use griffin_core::genesis::config_builder::GenesisConfig;
+use griffin_core::types::{Address, AssetName, Input, PolicyId};
+use griffin_core::utxo_set::TransparentUtxoSet;
+use griffin_core::MILLI_SECS_PER_SLOT;
+pub use opaque::SessionKeys;
+```
 
 - Import Authorities from `demo`, which holds custom `aura_authorities` and `grandpa_authorities` implementations.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L34
+```rust
+use demo_authorities as Authorities;
+```
+
 
 - Define `SessionKeys` struct within `impl_opaque_keys` macro, with fields for `Aura` and `Grandpa` public keys.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L44-L75
+```rust
+pub mod opaque {
+    use super::*;
+    use sp_core::{ed25519, sr25519};
+
+    // This part is necessary for generating session keys in the runtime
+    impl_opaque_keys! {
+        pub struct SessionKeys {
+            pub aura: AuraAppPublic,
+            pub grandpa: GrandpaAppPublic,
+        }
+    }
+    impl From<(sr25519::Public, ed25519::Public)> for SessionKeys {
+        fn from((aura, grandpa): (sr25519::Public, ed25519::Public)) -> Self {
+            Self {
+                aura: aura.into(),
+                grandpa: grandpa.into(),
+            }
+        }
+    }
+    // Typically these are not implemented manually, but rather for the pallet associated with the
+    // keys. Here we are not using the pallets, and these implementations are trivial, so we just
+    // re-write them.
+    pub struct AuraAppPublic;
+    impl BoundToRuntimeAppPublic for AuraAppPublic {
+        type Public = AuraId;
+    }
+
+    pub struct GrandpaAppPublic;
+    impl BoundToRuntimeAppPublic for GrandpaAppPublic {
+        type Public = sp_consensus_grandpa::AuthorityId;
+    }
+}
+```
 
 - Remove `genesis_config_presets` mod definitions, since we are using our custom genesis.
 - Define `Transaction`, `Block`, `Executive` and `Output` using the imported types from Griffin.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L99-L102
+```rust
+pub type Transaction = griffin_core::types::Transaction;
+pub type Block = griffin_core::types::Block;
+pub type Executive = griffin_core::Executive;
+pub type Output = griffin_core::types::Output;
+```
 
 - Declare `Runtime` struct without FRAME pallets.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L105-L106
+```rust
+#[derive(Encode, Decode, PartialEq, Eq, Clone, TypeInfo)]
+pub struct Runtime;
+```
 
 - Remove all FRAME trait implementations for Runtime.
 
@@ -370,35 +438,155 @@ Runtime APIs are traits that are implemented in the runtime and provide both a r
 - Core: use Griffin’s `Executive::execute_block` and `Executive::open_block` in `execute_block` and `initialize_block` methods implementations.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L124-L136
+```rust
+    impl apis::Core<Block> for Runtime {
+        fn version() -> RuntimeVersion {
+            VERSION
+        }
+
+        fn execute_block(block: Block) {
+            Executive::execute_block(block)
+        }
+
+        fn initialize_block(header: &<Block as BlockT>::Header) -> sp_runtime::ExtrinsicInclusionMode {
+            Executive::open_block(header)
+        }
+    }
+```
+
 - Metadata: use trivial implementation.
 
 - BlockBuilder: call Griffin’s `Executive::apply_extrinsic` and `Executive::close_block` in `apply_extrinsic` and `finalize_block` methods, and provide trivial implementations of `inherent_extrinsics` and `check_inherents` methods.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L152-L163
+```rust
+    impl apis::BlockBuilder<Block> for Runtime {
+        fn apply_extrinsic(extrinsic: <Block as BlockT>::Extrinsic) -> ApplyExtrinsicResult {
+            Executive::apply_extrinsic(extrinsic)
+        }
+
+        fn finalize_block() -> <Block as BlockT>::Header {
+            Executive::close_block()
+        }
+
+        fn inherent_extrinsics(_data: sp_inherents::InherentData) -> Vec<<Block as BlockT>::Extrinsic> {
+            Vec::new()
+        }
+```
 
 - TaggedTransactionQueue: use Griffin’s `Executive::validate_transaction`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L173-L181
+```rust
+    impl apis::TaggedTransactionQueue<Block> for Runtime {
+        fn validate_transaction(
+            source: TransactionSource,
+            tx: <Block as BlockT>::Extrinsic,
+            block_hash: <Block as BlockT>::Hash,
+        ) -> TransactionValidity {
+            Executive::validate_transaction(source, tx, block_hash)
+        }
+    }
+```
 
 - SessionKeys: use the `generate` and `decode_into_raw_public_keys` methods of our defined `SessionKeys` type in `generate_session_keys` and `decode_session_keys` methods implementations.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L183-L193
+```rust
+    impl apis::SessionKeys<Block> for Runtime {
+        fn generate_session_keys(seed: Option<Vec<u8>>) -> Vec<u8> {
+            opaque::SessionKeys::generate(seed)
+        }
+
+        fn decode_session_keys(
+            encoded: Vec<u8>,
+        ) -> Option<Vec<(Vec<u8>, sp_core::crypto::KeyTypeId)>> {
+            opaque::SessionKeys::decode_into_raw_public_keys(&encoded)
+        }
+    }
+```
 
 - GenesisBuilder: use Griffin’s `GriffinGenesisConfigBuilder::build` and `get_genesis_config` functions to implement `build_state` and `get_preset` methods. Give trivial implementation of `preset_names`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L232-L249
+```rust
+    impl apis::GenesisBuilder<Block> for Runtime {
+        fn build_state(config: Vec<u8>) -> sp_genesis_builder::Result {
+            let genesis_config = serde_json::from_slice::<GenesisConfig>(config.as_slice())
+                .map_err(|_| "The input JSON is not a valid genesis configuration.")?;
+
+            griffin_core::genesis::GriffinGenesisConfigBuilder::build(genesis_config)
+        }
+
+        fn get_preset(_id: &Option<sp_genesis_builder::PresetId>) -> Option<Vec<u8>> {
+            let genesis_config : &GenesisConfig = &genesis::get_genesis_config("".to_string());
+            Some(serde_json::to_vec(genesis_config)
+                 .expect("Genesis configuration is valid."))
+        }
+
+        fn preset_names() -> Vec<sp_genesis_builder::PresetId> {
+            vec![]
+        }
+    }
+```
 
 - Include `sp_consensus_aura::AuraApi<Block, AuraId> `. Use custom `aura_authorities` implementation for `authorities` method. Use `SlotDuration::from_millis` from `sp_consensus_aura` with previously imported MILLI_SECS_PER_SLOT to define `slot_duration`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L195-L203
+```rust
+    impl apis::AuraApi<Block, AuraId> for Runtime {
+        fn slot_duration() -> sp_consensus_aura::SlotDuration {
+            sp_consensus_aura::SlotDuration::from_millis(MILLI_SECS_PER_SLOT.into())
+        }
+
+        fn authorities() -> Vec<AuraId> {
+            Authorities::aura_authorities()
+        }
+    }
+```
 
 - Include `sp_consensus_grandpa::GrandpaApi<Block>`. Use custom `grandpa_authorities` implementation for the homonym function from the API. Give a trivial implementation for `current_set_id`, `submit_report_equivocation_unsigned_extrinsic` and `generate_key_ownership_proof`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L205-L222
+```rust
+    impl apis::GrandpaApi<Block> for Runtime {
+        fn grandpa_authorities() -> sp_consensus_grandpa::AuthorityList {
+            Authorities::grandpa_authorities()
+        }
+
+        fn current_set_id() -> sp_consensus_grandpa::SetId {
+            0u64
+        }
+
+        fn submit_report_equivocation_unsigned_extrinsic(
+            _equivocation_proof: sp_consensus_grandpa::EquivocationProof<
+                <Block as BlockT>::Hash,
+                sp_runtime::traits::NumberFor<Block>,
+            >,
+            _key_owner_proof: sp_consensus_grandpa::OpaqueKeyOwnershipProof,
+        ) -> Option<()> {
+            None
+        }
+```
 
 - Include `griffin_core::utxo_set::TransparentUtxoSetApi<Block>`. Use `peek_utxo`, `peek_utxo_from_address` and `peek_utxo_with_asset` from `TransparentUtxoSet` to implement `peek_utxo`, `peek_utxo_by_address` and `peek_utxo_with_asset` from the api, respectively.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/runtime/src/lib.rs#L109-L121
+```rust
+    impl griffin_core::utxo_set::TransparentUtxoSetApi<Block> for Runtime {
+        fn peek_utxo(input: &Input) -> Option<Output> {
+            TransparentUtxoSet::peek_utxo(input)
+        }
+
+        fn peek_utxo_by_address(addr: &Address) -> Vec<Output> {
+            TransparentUtxoSet::peek_utxos_from_address(addr)
+        }
+
+        fn peek_utxo_with_asset(asset_name: &AssetName, asset_policy: &PolicyId) -> Vec<Output> {
+            TransparentUtxoSet::peek_utxos_with_asset(asset_name, asset_policy)
+        }
+    }
+```
 
 - Remove `OffchainWorkerApi`, `AccountNonceApi` and `TransactionPaymentApi` trait implementations.
 
@@ -993,33 +1181,106 @@ In [chain_spec](https://github.com/txpipe-shop/partnerchain-reference-implementa
 - Import `get_genesis_config` from runtime genesis, and `WASM_BINARY ` from runtime.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/chain_spec.rs#L1-L2
+```rust
+use griffin_partner_chains_runtime::genesis::get_genesis_config;
+use griffin_partner_chains_runtime::WASM_BINARY;
+```
 
 - Modify `development_chain_spec()` to take a String as an argument and add the logic that uses it. The name was changed to reflect the purpose of the function more accurately.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/chain_spec.rs#L8-L18
+```rust
+pub fn development_config(genesis_json: String) -> Result<ChainSpec, String> {
+    Ok(ChainSpec::builder(
+        WASM_BINARY.ok_or_else(|| "Development wasm not available".to_string())?,
+        None,
+    )
+    .with_name("Development")
+    .with_id("dev")
+    .with_chain_type(ChainType::Development)
+    .with_genesis_config_patch(serde_json::json!(get_genesis_config(genesis_json)))
+    .build())
+}
+```
 
 - Add a new function for the configuration of a local test chain.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/chain_spec.rs#L20-L30
+```rust
+pub fn local_testnet_config(genesis_json: String) -> Result<ChainSpec, String> {
+    Ok(ChainSpec::builder(
+        WASM_BINARY.ok_or_else(|| "Development wasm not available".to_string())?,
+        None,
+    )
+    .with_name("Local Testnet")
+    .with_id("local_testnet")
+    .with_chain_type(ChainType::Local)
+    .with_genesis_config_patch(serde_json::json!(get_genesis_config(genesis_json)))
+    .build())
+}
+```
 
 In [cli](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/node/src/cli.rs):
 - Add new `ExportChainSpec` command and add deprecated warning to `BuildSpec` command.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/cli.rs#L45-L51
+```rust
+    #[deprecated(
+        note = "build-spec command will be removed after 1/04/2026. Use export-chain-spec command instead"
+    )]
+    BuildSpec(sc_cli::BuildSpecCmd),
+
+    /// Export the chain specification.
+    ExportChainSpec(sc_cli::ExportChainSpecCmd),
+```
 
 - Modify `load_spec` function to use the new config functions defined in `chain_spec.rs`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/command.rs#L34-L44
+```rust
+    fn load_spec(&self, id: &str) -> Result<Box<dyn sc_service::ChainSpec>, String> {
+        Ok(match id {
+            "dev" => Box::new(chain_spec::development_config("".to_string())?),
+            "" | "local" => Box::new(chain_spec::local_testnet_config("".to_string())?),
+            path => {
+                let file_content =
+                    std::fs::read_to_string(path).expect("Unable to read the initialization file");
+                Box::new(chain_spec::local_testnet_config(file_content)?)
+            }
+        })
+    }
+```
 
 - Add new `ExportChainSpec` command and a deprecated warning to `BuildSpec`. 
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/command.rs#L70-L73
+```rust
+        Some(Subcommand::ExportChainSpec(cmd)) => {
+            let chain_spec = cli.load_spec(&cmd.chain)?;
+            cmd.run(chain_spec)
+        }
+```
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/command.rs#L53-L57
+```rust
+        #[allow(deprecated)]
+        Some(Subcommand::BuildSpec(cmd)) => {
+            let runner = cli.create_runner(cmd)?;
+            runner.sync_run(|config| cmd.run(config.chain_spec, config.network))
+        }
+```
 
 - Provide Griffin's `OpaqueBlock` type in `NetworkWorker`.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/command.rs#L132-L137
+```rust
+                    sc_network::config::NetworkBackendType::Libp2p => service::new_full::<
+                        sc_network::NetworkWorker<
+                            griffin_core::types::OpaqueBlock,
+                            <griffin_core::types::OpaqueBlock as sp_runtime::traits::Block>::Hash,
+                        >,
+                    >(
+```
 
 In [service](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/node/src/service.rs):
 
@@ -1027,19 +1288,45 @@ In [service](https://github.com/txpipe-shop/partnerchain-reference-implementatio
 - Import `self` and `RuntimeApi` from our runtime (necessary if the runtime name changed).
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L4-L5
+```rust
+use griffin_core::{genesis::GriffinGenesisBlockBuilder, types::OpaqueBlock as Block};
+use griffin_partner_chains_runtime::{self, RuntimeApi};
+```
 
 - Within `new_partial`:
     - Define a new backend using `sc_service::new_db_backend`.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L51
+```rust
+let backend = sc_service::new_db_backend(config.db_config())?;
+```
 
     - Define `genesis_block_builder` from `GriffinGenesisBlockBuilder`.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L52-L57
+```rust
+    let genesis_block_builder = GriffinGenesisBlockBuilder::new(
+        config.chain_spec.as_storage_builder(),
+        !config.no_genesis(),
+        backend.clone(),
+        executor.clone(),
+    )?;
+```
 
     - Modify the creation of the initial parts of the node to use our custom genesis block builder.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L59-L67
+```rust
+    let (client, backend, keystore_container, task_manager) =
+        sc_service::new_full_parts_with_genesis_builder::<Block, RuntimeApi, _, _>(
+            config,
+            telemetry.as_ref().map(|(_, telemetry)| telemetry.handle()),
+            executor,
+            backend,
+            genesis_block_builder,
+            false,
+        )?;
+```
 
     - Delete `offchain_worker` definition, as Griffin’s executive module doesn’t implement it.
 
@@ -1047,14 +1334,35 @@ https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c495
     - Define `chain_spec` and its new way of parsing the json.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L168-L170
+```rust
+    let chain_spec =
+        &serde_json::from_str::<serde_json::Value>(&config.chain_spec.as_json(false).unwrap())
+            .unwrap();
+```
 
     - Define `zero_time` for the ledger.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L171-L173
+```rust
+    let zero_time = chain_spec["genesis"]["runtimeGenesis"]["patch"]["zero_time"]
+        .as_u64()
+        .unwrap();
+```
 
     - Sleep until reaching zero time for the genesis of the chain.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L204-L212
+```rust
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as u64;
+
+    // Wait until genesis time
+    sleep(Duration::from_millis(
+        zero_time.checked_sub(now).unwrap_or(0),
+    ));
+```
 
 In [rpc](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/node/src/rpc.rs):
 
@@ -1062,14 +1370,30 @@ In [rpc](https://github.com/txpipe-shop/partnerchain-reference-implementation/bl
 - Import `TransparentUtxoSetRpc` and `TransparentUtxoSetRpcApiServer` from RPC within Griffin RPC.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/rpc.rs#L8-L9
+```rust
+use griffin_rpc::cardano_rpc::{CardanoRpc, CardanoRpcApiServer};
+use griffin_rpc::rpc::{TransparentUtxoSetRpc, TransparentUtxoSetRpcApiServer};
+```
 
 - Add TransparentUtxoSetApi dependency to `create_full` function.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/rpc.rs#L41-L43
+```rust
+    C::Api: griffin_core::utxo_set::TransparentUtxoSetApi<
+        <P as sc_transaction_pool_api::TransactionPool>::Block,
+    >,
+```
 
 - Add the new RPC modules in the `create_full` function.
 
 https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/rpc.rs#L46-L50
+```rust
+    let mut module = RpcModule::new(());
+    let FullDeps { client, pool } = deps;
+
+    module.merge(CardanoRpc::new(client.clone(), pool.clone()).into_rpc())?;
+    module.merge(TransparentUtxoSetRpc::new(client.clone()).into_rpc())?;
+```
 
 <details>
   <summary>
