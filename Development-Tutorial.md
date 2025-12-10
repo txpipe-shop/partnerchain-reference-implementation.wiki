@@ -46,7 +46,7 @@ We hope that the guide presented here helps you to set your particular use-case.
 
 | Next                                        | Up                             |
 |---------------------------------------------|--------------------------------|
-| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Tutorial Root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
