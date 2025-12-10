@@ -1297,36 +1297,36 @@ use griffin_partner_chains_runtime::{self, RuntimeApi};
     - Define a new backend using `sc_service::new_db_backend`.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L51
-```rust
-let backend = sc_service::new_db_backend(config.db_config())?;
-```
+    ```rust
+    let backend = sc_service::new_db_backend(config.db_config())?;
+    ```
 
     - Define `genesis_block_builder` from `GriffinGenesisBlockBuilder`.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L52-L57
-```rust
-    let genesis_block_builder = GriffinGenesisBlockBuilder::new(
-        config.chain_spec.as_storage_builder(),
-        !config.no_genesis(),
-        backend.clone(),
-        executor.clone(),
-    )?;
-```
+    ```rust
+        let genesis_block_builder = GriffinGenesisBlockBuilder::new(
+            config.chain_spec.as_storage_builder(),
+            !config.no_genesis(),
+            backend.clone(),
+            executor.clone(),
+        )?;
+    ```
 
     - Modify the creation of the initial parts of the node to use our custom genesis block builder.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L59-L67
-```rust
-    let (client, backend, keystore_container, task_manager) =
-        sc_service::new_full_parts_with_genesis_builder::<Block, RuntimeApi, _, _>(
-            config,
-            telemetry.as_ref().map(|(_, telemetry)| telemetry.handle()),
-            executor,
-            backend,
-            genesis_block_builder,
-            false,
-        )?;
-```
+    ```rust
+        let (client, backend, keystore_container, task_manager) =
+            sc_service::new_full_parts_with_genesis_builder::<Block, RuntimeApi, _, _>(
+                config,
+                telemetry.as_ref().map(|(_, telemetry)| telemetry.handle()),
+                executor,
+                backend,
+                genesis_block_builder,
+                false,
+            )?;
+    ```
 
     - Delete `offchain_worker` definition, as Griffin’s executive module doesn’t implement it.
 
