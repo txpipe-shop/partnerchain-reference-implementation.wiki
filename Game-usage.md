@@ -2,7 +2,7 @@
 
 | Previous                                            | Next                                  | Up                         |
 |-----------------------------------------------------|---------------------------------------|----------------------------|
-| [Operating instructions](operating_instructions.md) | [Troubleshooting](troubleshooting.md) | [Tutorial root](README.md) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 
 In this final section we explain how to use our particular application.
@@ -118,7 +118,7 @@ This command can be triggered when the ship reaches Asteria, i.e., its coordinat
 
 | Previous                                            | Next                                  | Up                         |
 |-----------------------------------------------------|---------------------------------------|----------------------------|
-| [Operating instructions](operating_instructions.md) | [Troubleshooting](troubleshooting.md) | [Tutorial root](README.md) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
