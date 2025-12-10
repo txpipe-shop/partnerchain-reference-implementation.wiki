@@ -1334,35 +1334,35 @@ use griffin_partner_chains_runtime::{self, RuntimeApi};
     - Define `chain_spec` and its new way of parsing the json.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L168-L170
-```rust
-    let chain_spec =
-        &serde_json::from_str::<serde_json::Value>(&config.chain_spec.as_json(false).unwrap())
-            .unwrap();
-```
+    ```rust
+        let chain_spec =
+            &serde_json::from_str::<serde_json::Value>(&config.chain_spec.as_json(false).unwrap())
+                .unwrap();
+    ```
 
     - Define `zero_time` for the ledger.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L171-L173
-```rust
-    let zero_time = chain_spec["genesis"]["runtimeGenesis"]["patch"]["zero_time"]
-        .as_u64()
-        .unwrap();
-```
+    ```rust
+        let zero_time = chain_spec["genesis"]["runtimeGenesis"]["patch"]["zero_time"]
+            .as_u64()
+            .unwrap();
+    ```
 
     - Sleep until reaching zero time for the genesis of the chain.
 
     https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/67c4953149fb6f6d8d8c1978fcbe2c6ebab9a6ec/node/src/service.rs#L204-L212
-```rust
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap()
-        .as_millis() as u64;
+    ```rust
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_millis() as u64;
 
-    // Wait until genesis time
-    sleep(Duration::from_millis(
-        zero_time.checked_sub(now).unwrap_or(0),
-    ));
-```
+        // Wait until genesis time
+        sleep(Duration::from_millis(
+            zero_time.checked_sub(now).unwrap_or(0),
+        ));
+    ```
 
 In [rpc](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/node/src/rpc.rs):
 
