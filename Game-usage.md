@@ -2,7 +2,7 @@
 
 | Previous                                            | Next                                  | Up                         |
 |-----------------------------------------------------|---------------------------------------|----------------------------|
-| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 
 In this final section we explain how to use our particular application.
@@ -118,7 +118,7 @@ This command can be triggered when the ship reaches Asteria, i.e., its coordinat
 
 | Previous                                            | Next                                  | Up                         |
 |-----------------------------------------------------|---------------------------------------|----------------------------|
-| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
