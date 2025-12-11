@@ -48,9 +48,9 @@ We hope that the guide presented here helps you to set your particular use-case.
 - [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting) addresses some common pitfalls while editing and building
   Substrate nodes.
 
-| Next                                        | Up                             |
-|---------------------------------------------|--------------------------------|
-| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
+| Next                                        |
+|---------------------------------------------|
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
