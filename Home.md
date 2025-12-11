@@ -6,111 +6,17 @@ The [repository](https://github.com/txpipe-shop/partnerchain-reference-implement
 
 ## Table of Contents
 
-- [Documentation](#documentation)
+[**Development Tutorial**](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial)
 
-- [Getting Started](#getting-started)
+- [Node Customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization)
+    - [Installing the Ledger](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#installing-the-ledger)
+    - [Runtime Sources](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#modifications-at-the-runtime-sources)
+    - [Node Sources](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization#modifications-at-the-node-client-sources)
+    - [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration)
+    - [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application)
 
-- [Starting a chain](#starting-a-local-chain)
+- [Operating Instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions)
+    - [Example with Devnet](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions#example-with-devnet)
+    - [Game Usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage)
 
-  - [Local chain](#build-your-artifacts)
-
-  - [Start a chain with docker](#build-and-run-with-docker)
-
-- [Use-case: Asteria game](#use-case-asteria-game)
-
-- [Setting up a partner chain](#setting-up-a-partner-chain)
-
-## Documentation
-
-In the [docs](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/docs) folder you can find important information such as the [contribution guidelines](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/CONTRIBUTING.md) and the procedure for [releases](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/release_procedure.md). You can also find a document briefly explaining the [project structure](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/project_structure.md).
-
-Here you can also find a [**tutorial**](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) and the detailed [dev activity logs](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/docs/dev_logs). The [initial_customizations](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/dev_logs/initial_customizations.md) document thoroughly explains the project and each step taken to modify the original template. It includes installation and running instructions, explanations on every component and a detailed walk through on each modification to the original node template. The [partner_chain_integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/dev_logs/partner_chain_integration.md) document explains the modifications made to include the partner-chain features, modifications on the partner-chain features themselves, and a step-by-step guide on how to use the commands to set up the governance UTxOs on the Cardano side, using a local development testnet. The [use_case_implementation](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/dev_logs/use_case_implementation.md) document explains the modifications made to the node to add the use case specific features.
-
-The development logs are also available as PDfs in the [developer_reference](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/docs/developer_reference_pdf) directory: [initial customizations](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/developer_reference_pdf/initial_customizations.pdf), [partner chain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/developer_reference_pdf/partner_chain_integration.pdf) and [use case implementation](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/developer_reference_pdf/use_case_implementation.pdf).
-
-## Getting Started
-
-- 👉 Check the
-[Rust installation instructions](https://www.rust-lang.org/tools/install) for your system.
-
-- 🛠️ Depending on your operating system and Rust version, there might be additional
-packages required to compile this template - please take note of the Rust compiler output.
-
-Usually, it will be necessary to add the `wasm32v1-none` target, and the `rust-src` component, both of which can be installed, for example in Linux by executing the following commands:
-
-```sh
-$ rustup target add wasm32v1-none --toolchain stable-x86_64-unknown-linux-gnu
-$ rustup component add rust-src --toolchain stable-x86_64-unknown-linux-gnu
-```
-
-- Fetch the code.
-
-## Starting a local Chain
-
-### Build your artifacts
-
-You can build all of the artifacts like the node and the wallet:
-
-```sh
-cargo build --release -p griffin-partner-chains-node -p griffin-wallet
-```
-
-To run use:
-
-```sh
-target/release/griffin-partner-chains-node --dev --alice
-```
-With this command you can start a local development chain that will use predefined account Alice's keys, which are set in the runtime genesis as the authority keys.
-
-### Interacting with the node
-
-You can follow the instructions at [wallet](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/wallet/README.md) to interact with the node using the Griffin wallet. Starting from `v0.0.4` the wallet is integrated into the node commands. This means you can use it directly with the node's executable:
-
-```sh
-./target/release/griffin-partner-chains-node wallet <wallet-subcommands>
-```
-
-> Note: this command only supports the wallet's subcommands. This means options like `--purge-db` are NOT supported. You can manually clean the wallet's database with `rm -r ~/.local/share/griffin-wallet/`. If you have the `griffin-wallet` executable, you can use options and commands like normal.
-
-### Build and run with docker
-
-:whale: Build the docker images that hold the node and wallet binaries compiled from the source code:
-
-```sh
-docker compose build 
-```
-Then run using:
-
-```sh
-docker compose up -d
-```
-
-This command initiates two containers that each run a validator node, using Alice and Bob predefined accounts. 
-The docker utilizes a different `genesis` that sets these two accounts as authorities, because of this the resulting UTxOs change and so do the examples. In the [docker](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/docker) folder you can find the genesis that is used and the modified examples for testing. The examples are present in the docker containers.
-
-
-### Interacting with the nodes through Docker
-
-Similarly to the local chain, you can use Griffin wallet to interact with the node using `docker-exec`:
-
-```sh
-docker exec gpc-node-1-1 griffin-wallet -e http://localhost:9944 show-all-outputs 
-```
-
-Make sure that the endpoint you are connecting to matches the node's being run in the container.
-
-## Use-case: Asteria game
-
-As the result of the discovery process, after surveying many developers, it was decided that the use case for the partnerchain reference implementation would be a game. We chose the game Asteria which consists of ships moving across a board to find the Asteria prize and collect a portion of it.
-
-In this repository we include the [on-chain code](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/game/onchain), which comes with a [design document](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/game/onchain/docs/design/design.md) that thoroughly explains the transactions involved in the game. In the game [src](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/game/src) you can find the implementation of the commands necessary to play the game and a [README](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/game/README.md) that goes over the app design, in the context of the game's integration into the node, and [instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/game/README.md#game-usage) on how to run the commands.
-
-## Setting up a Partner Chain
-
-The project includes the `partner-chains-cli` from IOG's [Partner Chain SDK](https://github.com/input-output-hk/partner-chains). This `CLI` allows us to set up governance UTxOs on the Cardano side for the partner chain. An extensive explanation on the integration and usage of the CLI can be found at the previously mentioned [partner_chain_integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/blob/main/docs/dev_logs/partner_chain_integration.md) document.
-
-## Devnet with Docker
-
-To set up a partner-chain node, we need to have local instances of several services, namely: Ogmios, Db-sync, PostgreSQL and a Cardano node. For testing purposes we include a docker configuration that sets up this stack with a custom configuration for the Cardano node. This means that with the docker we can have a node of a local testnet available ready for setting up the partner-chain.
-
-The stack can be found in [dev/local-environment](https://github.com/txpipe-shop/partnerchain-reference-implementation/tree/main/dev/local-environment). Here we have configuration files for the testnet and keys to setup partner chain nodes. We include the docker compose file that sets up the stack, but you can also run `bash setup.sh` to configure things like the PostgreSQL password, the ports for the services, and the memory and CPU limits for the services. 
+- [Troubleshooting](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Troubleshooting)
