@@ -2,7 +2,7 @@
 
 | Previous                                        | Next                        | Up                         |
 |-------------------------------------------------|-----------------------------|----------------------------|
-| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 ## Partnerchain set up and usage
 
@@ -459,7 +459,7 @@ Are you sure to remove "./chains/local_testnet/paritydb"? [y/N]: y
 
 | Previous                                        | Next                        | Up                         |
 |-------------------------------------------------|-----------------------------|----------------------------|
-| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Game usage](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Game-usage) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
