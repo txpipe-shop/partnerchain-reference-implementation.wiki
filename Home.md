@@ -1,4 +1,4 @@
-# Partnerchain reference implementation Development Tutorial
+# Partnerchain reference implementation development tutorial
 
 Welcome to the partnerchain-reference-implementation wiki!
 
