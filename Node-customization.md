@@ -1,7 +1,7 @@
 # Node customization
 | Previous                   | Next                                                    | Up                         |
 |----------------------------|---------------------------------------------------------|----------------------------|
-| [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) | [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 The customization of the Substrate node involves three parts:
 - [Installing the ledger](#installing-the-ledger) explains the process of adding the Griffin
@@ -1780,7 +1780,7 @@ diff --git a/node/src/service.rs b/node/src/service.rs
 
 | Previous                   | Next                                                    | Up                         |
 |----------------------------|---------------------------------------------------------|----------------------------|
-| [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) | [Partnerchain integration](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Partnerchain-integration) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
