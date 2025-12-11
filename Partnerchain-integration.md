@@ -2,7 +2,7 @@
 
 | Previous                                    | Next                                            | Up                         |
 |---------------------------------------------|-------------------------------------------------|----------------------------|
-| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 ## Dependencies
 
@@ -1256,7 +1256,7 @@ diff --git a/node/src/command.rs b/node/src/command.rs
 
 | Previous                                    | Next                                            | Up                         |
 |---------------------------------------------|-------------------------------------------------|----------------------------|
-| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) |
+| [Node customization](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Node-customization) | [Use-case application](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Use%E2%80%90case-application) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
