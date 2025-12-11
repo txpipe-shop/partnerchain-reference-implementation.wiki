@@ -1,8 +1,8 @@
 # Troubleshooting
 
-| Previous                                            | Up                         | Back to                        |
-|-----------------------------------------------------|----------------------------|--------------------------------|
-| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
+| Previous                                            | Back to                        |
+|-----------------------------------------------------|--------------------------------|
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 These are some common errors that can happen when developing on Substrate:
 
@@ -34,9 +34,9 @@ modifications indicated.
 In such situations, best thing to do is start a build from scratch by issuing a `cargo clean --release` command,
 delete `Cargo.lock`, and release-build again. That should do it.
 
-| Previous                                            | Up                         | Back to                        |
-|-----------------------------------------------------|----------------------------|--------------------------------|
-| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Tutorial root](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Development-Tutorial) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
+| Previous                                            | Back to                        |
+|-----------------------------------------------------|--------------------------------|
+| [Operating instructions](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki/Operating-instructions) | [Home](https://github.com/txpipe-shop/partnerchain-reference-implementation/wiki) |
 
 <!-- Local Variables: -->
 <!-- mode: Markdown -->
